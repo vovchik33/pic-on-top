@@ -1,0 +1,61 @@
+// @see - https://www.electron.build/configuration/configuration
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "com.smarttapgames.picontop",
+  "asar": true,
+  "productName": "PicOnTop",
+  "directories": {
+    "output": "release/${version}"
+  },
+  "files": [
+    "dist",
+    "dist-electron"
+  ],
+  "mac": {
+    "target": [
+      "dmg",
+      "mas"
+    ],
+    "artifactName": "${productName}-Mac-${version}-Installer.${ext}",
+    "hardenedRuntime": true,
+    "entitlements": "electron/entitlements.dev.plist",
+    "entitlementsInherit": "electron/entitlements.dev.inherit.plist",
+    "gatekeeperAssess": false,
+    "extendInfo": "electron/extend-info.plist",
+    "notarize": {
+      "teamId": "AM6U3FJFX3"
+    }
+  },
+  "mas": {
+    "identity": "Volodymyr Kravchenko (AM6U3FJFX3)",
+    "provisioningProfile": "profiles/MacAppStore_PicOnTop.provisionprofile",
+    "entitlements": "electron/entitlements.mas.plist",
+    "entitlementsInherit": "electron/entitlements.mas.inherit.plist",
+    "hardenedRuntime": true,
+    "gatekeeperAssess": false,
+    "type": "distribution"
+  },
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "artifactName": "${productName}-Windows-${version}-Setup.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "deleteAppDataOnUninstall": false
+  },
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "artifactName": "${productName}-Linux-${version}.${ext}"
+  }
+}
