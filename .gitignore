@@ -12,8 +12,11 @@ dist
 dist-ssr
 dist-electron/
 release/
+out/
 profiles/
 *.local
+
+package-lock.json
 
 # Editor directories and files
 .vscode/*

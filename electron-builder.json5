@@ -13,8 +13,20 @@
   ],
   "mac": {
     "target": [
-      "dmg",
-      "mas"
+      {
+        "target": "dmg",
+        "arch": [
+          "x64",
+          "arm64"
+        ]
+      },
+      {
+        "target": "mas",
+        "arch": [
+          "x64",
+          "arm64"
+        ]
+      }
     ],
     "artifactName": "${productName}-Mac-${version}-Installer.${ext}",
     "hardenedRuntime": true,
@@ -23,11 +35,11 @@
     "gatekeeperAssess": false,
     "extendInfo": "electron/extend-info.plist",
     "notarize": {
-      "teamId": "AM6U3FJFX3"
+      "teamId": "${env.APPLE_TEAM_ID}"
     }
   },
   "mas": {
-    "identity": "Volodymyr Kravchenko (AM6U3FJFX3)",
+	  "identity": "${env.APPLE_MAS_IDENTITY}",
     "provisioningProfile": "profiles/MacAppStore_PicOnTop.provisionprofile",
     "entitlements": "electron/entitlements.mas.plist",
     "entitlementsInherit": "electron/entitlements.mas.inherit.plist",
@@ -40,7 +52,8 @@
       {
         "target": "nsis",
         "arch": [
-          "x64"
+          "x64",
+          "arm64"
         ]
       }
     ],
